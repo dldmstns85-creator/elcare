@@ -311,6 +311,7 @@ h1,h2,h3,h4,p{ margin:0; }
 /* ───────── 첫 화면: 큰 메뉴 블록 ───────── */
 .menu-section{ padding:22px 0 6px; }
 .block-grid{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; margin-top:14px; }
+.block-grid > .block:last-child{ grid-column: 1 / -1; }
 .block{
   display:flex; flex-direction:column; align-items:flex-start; gap:6px;
   min-height:140px; min-width:0; padding:14px 13px 12px;
@@ -334,6 +335,7 @@ h1,h2,h3,h4,p{ margin:0; }
 @media (min-width:700px){
   .menu-section{ padding:18px 0 8px; }
   .block-grid{ grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; margin-top:18px; }
+  .block-grid > .block:last-child{ grid-column: auto; }
   .block{ min-height:158px; padding:20px 18px 16px; gap:8px; }
   .block-ic{ width:36px; height:36px; }
   .block-text strong{ font-size:21px; }
@@ -346,7 +348,7 @@ h1,h2,h3,h4,p{ margin:0; }
   .block-grid{ margin-top:14px; }
 }
 @media (min-width:1000px){
-  .block-grid{ grid-template-columns:repeat(4, minmax(0,1fr)); gap:16px; }
+  .block-grid{ grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px; }
   .block{ min-height:174px; padding:22px 20px 18px; }
   .block-text strong{ font-size:22px; }
   .block-text small{ font-size:13.5px; }
@@ -648,6 +650,33 @@ h1,h2,h3,h4,p{ margin:0; }
 .panel-desc{ margin:8px 0 0; color:var(--text-muted); font-size:14.5px; line-height:1.65; max-width:860px; }
 .panel-note{ margin:16px 0 0; font-size:12.5px; color:var(--text-muted); line-height:1.65; }
 
+/* 응급처치 · AED 안내 배너 */
+.aed-intro{
+  display:flex; gap:13px; align-items:flex-start;
+  background:linear-gradient(135deg, var(--brand-tint) 0%, var(--surface) 72%);
+  border:1px solid rgba(46,158,68,.28); border-radius:24px;
+  padding:18px 16px; margin:4px 0 18px; box-shadow:var(--shadow-1);
+}
+.aed-intro-ic{
+  flex:none; display:inline-flex; align-items:center; justify-content:center;
+  width:44px; height:44px; border-radius:14px; background:var(--surface); color:var(--coral);
+  border:1px solid rgba(198,58,43,.22); box-shadow:0 4px 12px rgba(198,58,43,.12);
+}
+.aed-intro-ic .ic{ width:25px; height:25px; stroke-width:2; }
+.aed-intro-body{ min-width:0; flex:1; }
+.aed-intro-cap{ display:inline-block; font-size:12px; font-weight:800; color:var(--brand-tint-text); background:var(--brand-tint); border:1px solid rgba(46,158,68,.25); border-radius:999px; padding:4px 10px; line-height:1.35; }
+.aed-intro-title{ font-family:'Jua', 'Pretendard', sans-serif; font-weight:400; font-size:clamp(19px, 2.3vw, 24px); color:var(--heading); margin:10px 0 0; line-height:1.4; }
+.aed-intro-text{ margin:8px 0 0; font-size:13.5px; color:var(--text); line-height:1.66; }
+.aed-intro-text strong{ color:var(--heading); font-weight:800; }
+.aed-intro-cta{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.aed-intro-cta .btn{ min-height:46px; }
+@media (min-width:640px){
+  .aed-intro{ padding:22px 24px; gap:18px; }
+  .aed-intro-ic{ width:54px; height:54px; border-radius:16px; }
+  .aed-intro-ic .ic{ width:30px; height:30px; }
+  .aed-intro-text{ font-size:14.5px; }
+}
+
 /* 급여 안내 박스 */
 .guide{
   background:var(--surface); border:1px solid var(--border); border-radius:24px;
@@ -935,6 +964,12 @@ h1,h2,h3,h4,p{ margin:0; }
 .spec th{ width:112px; color:var(--text-muted); font-weight:700; padding-right:10px; }
 .spec td{ color:var(--text); font-weight:600; }
 .m-note{ margin-top:14px; font-size:12px; color:var(--text-muted); line-height:1.6; }
+.pricebox{ margin-top:16px; display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 10px; border-radius:16px; background:var(--brand-tint); padding:13px 16px; }
+.pricebox-label{ font-size:12.5px; font-weight:800; color:var(--brand-tint-text); }
+.pricebox-main{ font-size:19px; font-weight:800; color:var(--heading); letter-spacing:-.01em; line-height:1.3; }
+.pricebox-sub{ font-size:13px; font-weight:700; color:var(--brand-strong); }
+.pricebox--amber{ background:var(--amber-tint); }
+.pricebox--amber .pricebox-label, .pricebox--amber .pricebox-sub{ color:var(--amber-tint-text); }
 .m-source{ margin-top:10px; font-size:12px; color:var(--text-muted); line-height:1.6; }
 .m-source a{ color:var(--brand-strong); font-weight:700; }
 .modal-foot{
@@ -1046,6 +1081,7 @@ h1,h2,h3,h4,p{ margin:0; }
       <a href="#home" data-nav="home">홈</a>
       <a href="#products-welfare" data-nav="products-welfare">복지용구</a>
       <a href="#products-assistive" data-nav="products-assistive">보조기기</a>
+      <a href="#products-aed" data-nav="products-aed">응급처치·AED</a>
       <a href="#process" data-nav="process">신청절차</a>
       <a href="#items" data-nav="items">품목별 안내</a>
       <a href="#faq" data-nav="faq">FAQ</a>
@@ -1100,7 +1136,7 @@ h1,h2,h3,h4,p{ margin:0; }
             <ul class="intro-list" aria-label="주요 서비스">
               <li>복지용구사업소(장기요양보험) · 의료기기 판매·수리</li>
               <li>장애인 보조기기 — 수동형·활동형 휠체어·전동휠체어·전동스쿠터 등</li>
-              <li>당뇨·자가도뇨·산소 소모품 · 비급여 생활용품</li>
+              <li>당뇨·자가도뇨·산소 소모품 · 비급여 생활용품 · 응급처치·AED</li>
             </ul>
             <div class="intro-cta">
               <a class="btn btn--call" href="tel:033-255-1209">
@@ -1155,12 +1191,17 @@ h1,h2,h3,h4,p{ margin:0; }
           </a>
           <a class="block block--warm" href="#products-nonpay">
             <svg class="block-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-box"></use></svg>
-            <span class="block-text"><strong>비급여 · 생활용품</strong><small>성인용 기저귀·패드 · 목발 · 보호대</small></span>
+            <span class="block-text"><strong>비급여 · 생활용품</strong><small>찜질기 · 마사지기 · 허리복대 · 뉴케어 · 기저귀</small></span>
             <span class="block-go">보러 가기 <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"></use></svg></span>
           </a>
           <a class="block" href="#faq">
             <svg class="block-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"></use></svg>
             <span class="block-text"><strong>자주 묻는 질문</strong><small>FAQ · 왜 엘케어인가요</small></span>
+            <span class="block-go">보러 가기 <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"></use></svg></span>
+          </a>
+          <a class="block block--warm" href="#products-aed">
+            <svg class="block-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"></use></svg>
+            <span class="block-text"><strong>응급처치 · AED</strong><small>자동심장충격기 · CPR 마네킹 · 구급가방 12종</small></span>
             <span class="block-go">보러 가기 <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"></use></svg></span>
           </a>
         </div>
@@ -1214,7 +1255,8 @@ h1,h2,h3,h4,p{ margin:0; }
               <li>복지용구사업소 (장기요양보험)</li>
               <li>당뇨소모품 · 자가도뇨 · 산소치료 취급업소</li>
               <li>보조기기 판매업 — 수동형 휠체어·활동형 휠체어·전동휠체어·전동스쿠터 등</li>
-              <li>비급여 제품 판매업 — 성인용 기저귀 · 목발 등</li>
+              <li>비급여 제품 판매업 — 성인용 기저귀 · 찜질기 · 마사지기 · 영양식 등</li>
+              <li>응급처치 교육용품 · AED 판매 — 자동심장충격기 · CPR 마네킹 · 구급가방</li>
             </ul>
           </dd></div>
           <div><dt>주요 서비스</dt><dd>의료기기·장애인용품·복지용구 판매, 전동스쿠터·휠체어 수리 및 A/S, 활동형 휠체어 맞춤제작, 전동휠체어 WHILL 대리점, 전동침대·휠체어 대여</dd></div>
@@ -1573,7 +1615,7 @@ h1,h2,h3,h4,p{ margin:0; }
     <div class="wrap">
       <div class="catalog-head">
         <h2 class="sec-title" id="catalog-title">제품 카탈로그</h2>
-        <p class="sec-sub">복지용구 탭은 장기요양 급여 품목별로, 보조기기 탭은 전동휠체어·전동스쿠터를 유형별로 골라 보실 수 있어요. 제품을 누르시면 사진과 함께 급여·본인부담·전체 사양을 자세히 볼 수 있습니다.</p>
+        <p class="sec-sub">복지용구 탭은 장기요양 급여 품목별로, 보조기기 탭은 전동휠체어·전동스쿠터를 유형별로 골라 보실 수 있어요. 비급여·생활용품 탭에서는 전기찜질기·마사지기·허리복대·뉴케어·성인용 기저귀를, 응급처치·AED 탭에서는 자동심장충격기·CPR 마네킹·구급가방을 골라 보실 수 있습니다. 제품을 누르시면 사진과 함께 급여·본인부담·전체 사양을 자세히 볼 수 있습니다.</p>
       </div>
     </div>
 
@@ -1581,11 +1623,12 @@ h1,h2,h3,h4,p{ margin:0; }
     <div class="tabsbar" id="tabsbar">
       <div class="wrap">
         <div class="tabs" role="group" aria-label="제품 카테고리 선택">
-          <button type="button" class="tab is-active" aria-pressed="true" data-cat="all">전체 보기<span class="tab-count">41</span></button>
+          <button type="button" class="tab is-active" aria-pressed="true" data-cat="all">전체 보기<span class="tab-count">71</span></button>
           <button type="button" class="tab" aria-pressed="false" data-cat="welfare">복지용구<span class="tab-count">20</span></button>
           <button type="button" class="tab" aria-pressed="false" data-cat="assist">보조기기<span class="tab-count">13</span></button>
           <button type="button" class="tab" aria-pressed="false" data-cat="supplies">당뇨·자가도뇨·산소<span class="tab-count">4</span></button>
-          <button type="button" class="tab" aria-pressed="false" data-cat="noncovered">비급여<span class="tab-count">4</span></button>
+          <button type="button" class="tab" aria-pressed="false" data-cat="noncovered">비급여·생활용품<span class="tab-count">22</span></button>
+          <button type="button" class="tab" aria-pressed="false" data-cat="aed">응급처치·AED<span class="tab-count">12</span></button>
           <button type="button" class="tab" aria-pressed="false" data-cat="service">판매·수리(AS)</button>
         </div>
       </div>
@@ -1698,17 +1741,45 @@ h1,h2,h3,h4,p{ margin:0; }
           <p class="panel-note">※ 공단에 요양비 대상자로 등록한 날 이후에 처방·구입·대여한 것부터 지원됩니다. 지원 기준과 본인부담은 공단 기준에 따라 달라질 수 있습니다. (문의: 국민건강보험공단 1577-1000)</p>
         </section>
 
-        <!-- 비급여 -->
-        <section class="panel" data-cat="noncovered" aria-label="비급여" hidden>
+        <!-- 비급여 · 생활용품 -->
+        <section class="panel" data-cat="noncovered" aria-label="비급여 · 생활용품" hidden>
           <div class="panel-head">
             <div>
-              <h3 class="panel-title">비급여<span class="panel-count">4개</span></h3>
-              <p class="panel-desc">비급여 제품 판매 — 성인용 기저귀·패드, 목발, 보호대·일상생활 보조용품. 필요한 품목을 말씀해 주시면 상담 후 가격을 안내해 드립니다.</p>
+              <h3 class="panel-title">비급여 · 생활용품<span class="panel-count">22개</span></h3>
+              <p class="panel-desc">전기찜질기 · 발·다리 마사지기 · 허리복대 · 뉴케어 · 성인용 기저귀(금비·보듬) · 목발·생활보조용품까지 비급여 생활용품을 한곳에 모았습니다. 위쪽 칩으로 품목을 골라 보시고, 제품을 누르시면 사양과 가격 안내를 자세히 볼 수 있습니다.</p>
             </div>
           </div>
 
           <div class="grid" id="grid-noncovered"></div>
-          <p class="panel-note">※ 비급여 품목은 건강보험 급여 대상이 아니며, 품목·수량에 따라 가격이 달라 상담 후 안내해 드립니다.</p>
+          <p class="panel-note">※ 비급여 품목은 건강보험 급여 대상이 아닙니다. · <strong>공식몰 참고가</strong>는 각 제조사 공식몰에 공개된 2026년 12월 26일 기준 가격으로 엘케어 판매가가 아니며, 실제 판매가·재고는 상담 시 안내해 드립니다. · <strong>매장 상담 전용</strong> 표시 상품은 도매처 정책상 온라인 판매가 제한되어 매장 상담으로만 안내해 드립니다.</p>
+        </section>
+
+        <!-- 응급처치 교육용품 · AED -->
+        <section class="panel" data-cat="aed" aria-label="응급처치 · AED" hidden>
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">응급처치 · AED<span class="panel-count">12개</span></h3>
+              <p class="panel-desc">자동심장충격기(AED) · 교육용 AED · CPR 마네킹 · 기도폐쇄(하임리히법) 실습 조끼 · 구급가방을 모았습니다. 제조사 공개 자료를 기준으로 정리했으며, 제품을 누르시면 사양과 가격 안내를 자세히 볼 수 있습니다.</p>
+            </div>
+          </div>
+
+          <div class="aed-intro" aria-label="AED 설치·교육·납품 상담 안내">
+            <span class="aed-intro-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#i-heart"></use></svg></span>
+            <div class="aed-intro-body">
+              <span class="aed-intro-cap">안녕하세요, 엘케어입니다</span>
+              <h4 class="aed-intro-title">AED가 처음이신 학교·기관·기업도 편하게 물어보세요</h4>
+              <p class="aed-intro-text">설치 장소(전원·보관함 위치)를 함께 살펴보고 <strong>설치 상담</strong>부터 <strong>관리 책임자·교직원 사용법 및 심폐소생술 교육 지원</strong>, <strong>학교·기관·기업 납품</strong>까지 한 번에 도와드립니다. 교육용 마네킹·구급가방도 함께 준비하실 수 있어요. 편하게 전화 주세요!</p>
+              <div class="aed-intro-cta">
+                <a class="btn btn--call" href="tel:033-255-1209">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"></use></svg>
+                  전화 상담 033-255-1209
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid" id="grid-aed"></div>
+          <p class="panel-note">※ 응급처치·AED 제품은 비급여(자비 구매) 품목입니다. · <strong>공식몰 참고가</strong>는 각 제조사·공식 판매처에 공개된 2026년 12월 26일 기준 가격으로 실제 판매가·재고는 상담 시 안내해 드립니다. · 제품 사진·사양은 각 제조사 공식 페이지 자료를 참고했습니다.</p>
         </section>
 
         <!-- 판매·수리(AS) -->
@@ -1939,7 +2010,8 @@ h1,h2,h3,h4,p{ margin:0; }
           <li>복지용구사업소 (장기요양보험)</li>
           <li>당뇨소모품 · 자가도뇨 · 산소치료 취급업소</li>
           <li>보조기기 판매업 — 수동형 휠체어·활동형 휠체어·전동휠체어·전동스쿠터 등</li>
-          <li>비급여 제품 판매업 — 성인용 기저귀 · 목발 등</li>
+          <li>비급여 제품 판매업 — 성인용 기저귀 · 찜질기 · 마사지기 · 영양식 등</li>
+          <li>응급처치 교육용품 · AED 판매 — 자동심장충격기 · CPR 마네킹 · 구급가방</li>
         </ul>
       </div>
     </div>
@@ -1964,6 +2036,7 @@ h1,h2,h3,h4,p{ margin:0; }
       <a href="#products-assistive">장애인 보조기기</a>
       <a href="#products-care">당뇨·자가도뇨·산소</a>
       <a href="#products-nonpay">비급여 · 생활용품</a>
+      <a href="#products-aed">응급처치 · AED</a>
       <a href="#products-service">판매·수리(AS)</a>
       <a href="#faq">자주 묻는 질문</a>
     </nav>
@@ -2099,7 +2172,7 @@ h1,h2,h3,h4,p{ margin:0; }
   }
 
   /* ── 상태 · 필터 ── */
-  var state = { cat: 'all', sub: 'all', assistSub: 'all', subItem: null };
+  var state = { cat: 'all', sub: 'all', assistSub: 'all', nonpaySub: 'all', aedSub: 'all', subItem: null };
   var tabs = $$('.tab');
   var panels = $$('.panel');
   var live = $('#live');
@@ -2113,15 +2186,20 @@ h1,h2,h3,h4,p{ margin:0; }
   }
   function chipsFor(cat){
     if (cat === 'assist') { return D.assistChips || []; }
+    if (cat === 'noncovered') { return D.nonpayChips || []; }
+    if (cat === 'aed') { return D.aedChips || []; }
     return D.subChips || [];
   }
   function currentSub(){
-    return state.cat === 'assist' ? state.assistSub : state.sub;
+    if (state.cat === 'assist') { return state.assistSub; }
+    if (state.cat === 'noncovered') { return state.nonpaySub; }
+    if (state.cat === 'aed') { return state.aedSub; }
+    return state.sub;
   }
   function renderSubChips(){
     if (!subWrap) { return; }
     subWrap.innerHTML = '';
-    if (state.cat !== 'welfare' && state.cat !== 'assist') { subWrap.hidden = true; return; }
+    if (state.cat !== 'welfare' && state.cat !== 'assist' && state.cat !== 'noncovered' && state.cat !== 'aed') { subWrap.hidden = true; return; }
     subWrap.hidden = false;
     var list = chipsFor(state.cat);
     var pool = PRODUCTS.filter(function(p){ return p.cat === state.cat; });
@@ -2166,6 +2244,8 @@ h1,h2,h3,h4,p{ margin:0; }
     });
     var shownWelfare = filterGrid('welfare', state.sub);
     var shownAssist = filterGrid('assist', state.assistSub);
+    var shownNonpay = filterGrid('noncovered', state.nonpaySub);
+    var shownAed = filterGrid('aed', state.aedSub);
     $$('.chip', subWrap).forEach(function(ch){
       var on = ch.getAttribute('data-sub') === currentSub();
       ch.classList.toggle('is-active', on);
@@ -2177,6 +2257,8 @@ h1,h2,h3,h4,p{ margin:0; }
       if (state.cat === 'all') { msg = '전체 ' + PRODUCTS.length + '개 제품을 표시합니다.'; }
       else if (state.cat === 'welfare') { msg = '복지용구 ' + shownWelfare + '개 제품을 표시합니다.'; }
       else if (state.cat === 'assist') { msg = '보조기기 ' + shownAssist + '개 제품을 표시합니다.'; }
+      else if (state.cat === 'noncovered') { msg = '비급여 · 생활용품 ' + shownNonpay + '개 제품을 표시합니다.'; }
+      else if (state.cat === 'aed') { msg = '응급처치 · AED ' + shownAed + '개 제품을 표시합니다.'; }
       else if (state.cat === 'service') { msg = '판매·수리 안내를 표시합니다.'; }
       else {
         var n = PRODUCTS.filter(function(p){ return p.cat === state.cat; }).length;
@@ -2200,13 +2282,15 @@ h1,h2,h3,h4,p{ margin:0; }
     window.scrollTo({ top: Math.max(0, top), behavior: prefersReduced() ? 'auto' : 'smooth' });
   }
 
-  var CAT_HASH = { all:'products', welfare:'products-welfare', assist:'products-assistive', supplies:'products-care', noncovered:'products-nonpay', service:'products-service' };
+  var CAT_HASH = { all:'products', welfare:'products-welfare', assist:'products-assistive', supplies:'products-care', noncovered:'products-nonpay', aed:'products-aed', service:'products-service' };
 
   function setCat(cat, scroll){
     if (cat !== 'all' && !CAT_BY_ID[cat]) { return; }
     state.cat = cat;
     if (cat !== 'welfare') { state.sub = 'all'; }
     if (cat !== 'assist') { state.assistSub = 'all'; }
+    if (cat !== 'noncovered') { state.nonpaySub = 'all'; }
+    if (cat !== 'aed') { state.aedSub = 'all'; }
     state.subItem = null;
     renderSubChips();
     apply(true);
@@ -2216,7 +2300,7 @@ h1,h2,h3,h4,p{ margin:0; }
       if ((location.hash || '') !== h) { setHash(h); }
       var lbl = document.getElementById('backbarLabel');
       if (lbl) { lbl.textContent = '제품 보기' + (cat !== 'all' && CAT_BY_ID[cat] ? ' · ' + CAT_BY_ID[cat].name : ''); }
-      setNav(cat === 'welfare' ? 'products-welfare' : (cat === 'assist' ? 'products-assistive' : ''));
+      setNav(cat === 'welfare' ? 'products-welfare' : (cat === 'assist' ? 'products-assistive' : (cat === 'aed' ? 'products-aed' : '')));
     }
     if (scroll) { scrollToTabs(); }
   }
@@ -2241,9 +2325,12 @@ h1,h2,h3,h4,p{ margin:0; }
       var ch = e.target.closest('.chip');
       if (!ch) { return; }
       var id = ch.getAttribute('data-sub');
-      if (state.cat === 'assist') { state.assistSub = id; } else { state.sub = id; state.subItem = null; }
+      if (state.cat === 'assist') { state.assistSub = id; }
+      else if (state.cat === 'noncovered') { state.nonpaySub = id; }
+      else if (state.cat === 'aed') { state.aedSub = id; }
+      else { state.sub = id; state.subItem = null; }
       apply(true);
-      var g = document.getElementById(state.cat === 'assist' ? 'grid-assist' : 'grid-welfare');
+      var g = document.getElementById('grid-' + state.cat);
       if (g) { g.scrollIntoView({ behavior: prefersReduced() ? 'auto' : 'smooth', block: 'start' }); }
     });
   }
@@ -2320,8 +2407,10 @@ h1,h2,h3,h4,p{ margin:0; }
 
   function modalHTML(p){
     var cat = CAT_BY_ID[p.cat];
-    var subName = D.subNames[p.sub] ? ' · ' + D.subNames[p.sub] : '';
-    var brandName = (p.cat === 'assist' && p.brand) ? ' · ' + p.brand : '';
+    var subRaw = D.subNames[p.sub] || '';
+    var subDup = (p.badge && subRaw === p.badge.text) || (p.brand && subRaw && (p.brand.indexOf(subRaw) !== -1 || subRaw.indexOf(p.brand) !== -1));
+    var subName = (subRaw && !subDup) ? ' · ' + subRaw : '';
+    var brandName = p.brand ? ' · ' + p.brand : '';
     var html = '' +
       '<div class="m-media"><img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" width="1200" height="900"></div>' +
       '<div class="m-info">' +
@@ -2334,6 +2423,15 @@ h1,h2,h3,h4,p{ margin:0; }
             return '<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg><span>' + esc(f) + '</span></li>';
           }).join('') +
         '</ul>';
+
+    if (!p.pay && !p.benefit && p.price && (p.cat === 'noncovered' || p.cat === 'aed')) {
+      var priceCls = 'pricebox' + (p.priceSub === '매장 상담 전용' ? ' pricebox--amber' : '');
+      html += '<div class="' + priceCls + '" aria-label="가격 안내">' +
+        '<span class="pricebox-label">가격</span>' +
+        '<strong class="pricebox-main">' + esc(p.price) + '</strong>' +
+        (p.priceSub ? '<span class="pricebox-sub">' + esc(p.priceSub) + '</span>' : '') +
+      '</div>';
+    }
 
     if (p.pay) {
       html += '<section class="pay" aria-label="장기요양 복지용구 급여 정보">' +
@@ -2497,6 +2595,8 @@ h1,h2,h3,h4,p{ margin:0; }
     'products-supplies':   { view:'products', cat:'supplies',   nav:'' },
     'products-nonpay':     { view:'products', cat:'noncovered', nav:'' },
     'products-noncovered': { view:'products', cat:'noncovered', nav:'' },
+    'products-aed':        { view:'products', cat:'aed',        nav:'products-aed' },
+    'products-emergency':  { view:'products', cat:'aed',        nav:'' },
     'products-service':    { view:'products', cat:'service',    nav:'' }
   };
   var currentView = null;
@@ -2539,6 +2639,8 @@ h1,h2,h3,h4,p{ margin:0; }
     if (r.view === 'products') {
       state.sub = 'all';
       state.assistSub = 'all';
+      state.nonpaySub = 'all';
+      state.aedSub = 'all';
       state.subItem = null;
       setCat(r.cat || 'all', false);
       if (pendingSubItem) { applyPendingSub(); }
