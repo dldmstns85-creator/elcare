@@ -24,7 +24,7 @@ window.ELCARE_DATA = {
     { id: 'assist',      name: '보조기기',            desc: '장애인 보조기기 판매 · 케어라인·휠로피아 전동휠체어·전동스쿠터 · 활동형 휠체어' },
     { id: 'supplies',    name: '당뇨·자가도뇨·산소',   desc: '당뇨소모품 · 자가도뇨 · 산소치료 취급업소 · 처방전으로 급여(요양비) 절차를 함께 안내해 드립니다' },
     { id: 'noncovered',  name: '비급여 · 생활용품',    desc: '비급여 제품 판매 · 전기찜질기 · 발·다리 마사지기 · 허리복대 · 뉴케어 · 성인용 기저귀(금비·보듬) · 목발 · 생활보조용품' },
-    { id: 'aed',         name: '응급처치 · AED',      desc: '응급처치 교육용품 · AED — 자동심장충격기 · 교육용 AED · CPR 마네킹 · 기도폐쇄 실습 · 구급가방' },
+    { id: 'aed',         name: '응급처치 · AED',      desc: '응급처치 교육용품 · AED — 자동심장충격기 · 교육용 AED · CPR 마네킹(애니) · 기도폐쇄 실습 · 구급가방' },
     { id: 'service',     name: '판매·수리(AS)',        desc: '의료기기 판매업 · 수리업 · 점검 · 부품 교체 · 방문 수리 접수' }
   ],
 
@@ -77,7 +77,7 @@ window.ELCARE_DATA = {
     { id: 'all',        name: '전체',                 groups: null },
     { id: 'aed-device', name: 'AED 자동심장충격기',    groups: ['aed-device'] },
     { id: 'aed-trainer', name: '교육용 AED',          groups: ['aed-trainer'] },
-    { id: 'cpr-manikin', name: 'CPR 마네킹',          groups: ['cpr-manikin'] },
+    { id: 'cpr-manikin', name: 'CPR 마네킹 · 애니',    groups: ['cpr-manikin'] },
     { id: 'airway',     name: '기도폐쇄·구급가방',     groups: ['airway', 'ems-bag'] }
   ],
 
@@ -1707,7 +1707,7 @@ window.ELCARE_DATA = {
       note: '대표 이미지는 이해를 돕기 위한 연출 컷입니다.'
     },
 
-    /* ───────────── 응급처치 교육용품 · AED (12) ───────────── */
+    /* ───────────── 응급처치 교육용품 · AED (16) ───────────── */
     {
       id: 'aed-cu-sp1', cat: 'aed', sub: 'aed-device',
       name: 'i-PAD CU-SP1+ 자동심장충격기', model: 'CU-SP1+ (제조사 제품 페이지 표기: iPAD CU-SP1)', brand: '씨유메디칼시스템',
@@ -2049,6 +2049,155 @@ window.ELCARE_DATA = {
       ],
       sources: [['명문의료기 공식 쇼핑몰', 'http://www.mymedical.co.kr/shop/shopdetail.html?branduid=89577']],
       note: '표시 가격은 제조사·공식 판매처 공개 가격 기준 참고가(2026-12-26 확인)이며, 실제 판매가·재고는 상담 시 안내해 드립니다.'
+    },
+
+    /* ── 래어달(Laerdal) 교육용 애니 QCPR 시리즈 4종 ── */
+    {
+      id: 'train-la-little-anne-qcpr', cat: 'aed', sub: 'cpr-manikin',
+      name: '리틀 애니 QCPR 성인 심폐소생술 마네킹', model: '123-01050 (Little Anne QCPR)', brand: '래어달 (Laerdal)',
+      img: 'images/laerdal_little_anne_qcpr.jpg',
+      badge: { text: '애니 QCPR', tone: 'navy' },
+      tag: '65×34×21cm · 2.7kg · 블루투스 QCPR 앱 연동',
+      cardSpecs: ['65×34×21cm · 2.7kg', 'QCPR 앱·스킬가이드 피드백'],
+      price: '495,000원', priceSub: '판매처 참고가',
+      summary: '래어달의 대표 성인 CPR 실습 마네킹 리틀 애니 QCPR입니다. 실제 사람처럼 머리 기울임·턱 들기·코 막기를 연습하고 인공호흡 때 가슴이 오르는 것을 눈으로 확인할 수 있으며, 가슴압박을 알맞은 깊이로 누르면 딸깍 소리(클리커)로 알려 줍니다. 블루투스로 Laerdal QCPR 앱과 연결하면 압박 깊이·속도·이완과 환기량을 실시간으로 피드백하고, 강사 1명이 최대 6명(QCPR Classroom 사용 시 최대 42명)을 동시에 모니터링할 수 있습니다.',
+      features: [
+        '실제와 유사한 해부 구조 — 머리 기울임, 턱 들기, 코 막기, 가슴 상승 확인',
+        '압박 깊이를 알려 주는 딸깍 소리(클리커) 내장',
+        '블루투스 QCPR 센서 — 압박 깊이·속도·이완, 환기량 피드백',
+        'QCPR Training 앱으로 최대 6명, QCPR Classroom으로 최대 42명 동시 모니터링',
+        '교체형 얼굴·일회용 폐·물티슈로 위생 관리, 소프트 케이스는 훈련 매트로 겸용'
+      ],
+      guides: [
+        '비급여 품목으로 건강보험 급여 대상이 아닙니다.',
+        '표시 가격은 래어달 취급 교육용품 판매처(스쿨메디)에 공개된 2026-12-26 기준 판매가(495,000원)이며, 엘케어 판매가가 아닙니다.',
+        '래어달 공식몰은 온라인 판매를 하지 않아 공개 판매처 가격을 참고가로 안내합니다. 실제 판매가·재고는 상담 시 안내해 드립니다.',
+        '학교·기관·기업 납품 문의 환영 — 033-255-1209'
+      ],
+      specs: [
+        ['모델명', '123-01050 (Little Anne QCPR · Light)'],
+        ['제조사', '래어달 (Laerdal, 노르웨이 · 중국 OEM)'],
+        ['용도', '성인 심폐소생술(BLS) 실습용 마네킹'],
+        ['크기', '65 × 34 × 21 cm (마네킹) · 케이스 86 × 52 × 21 cm'],
+        ['무게', '2.7 kg (±0.2 kg)'],
+        ['피드백', 'QCPR 센서(블루투스) · SkillGuide 포트 · 압박 클리커'],
+        ['배터리', 'AA 알카라인 건전지 2개 제공'],
+        ['구성', '마네킹, 추가 얼굴 1, 추가 기도(폐) 1, 마네킹 물티슈, 재킷 1, 케이스(훈련 매트 겸용) 1, 사용설명서, AA 배터리 2개']
+      ],
+      sources: [['Laerdal 공식 — Little Anne QCPR (123-01050)', 'https://www.laerdal.com/kr/item/123-01050/'], ['스쿨메디 — 래어달 리틀애니 QCPR', 'https://schoolmedi.kr/goods/goods_view.php?goodsNo=1000002998']],
+      note: '표시 가격은 공개 판매처 참고가(2026-12-26 확인)이며, 엘케어 판매가·재고는 상담 시 안내해 드립니다.'
+    },
+
+    {
+      id: 'train-la-little-junior-qcpr', cat: 'aed', sub: 'cpr-manikin',
+      name: '리틀 주니어 QCPR 소아 심폐소생술 마네킹', model: '128-01050 (Little Junior QCPR)', brand: '래어달 (Laerdal)',
+      img: 'images/laerdal_little_junior_qcpr.jpg',
+      badge: { text: '애니 QCPR', tone: 'navy' },
+      tag: '4세 소아 모델 · 55×25×19cm · 1.9kg',
+      cardSpecs: ['4세 소아 모델 · 55×25×19cm', '압박 클리커 · QCPR 앱 피드백'],
+      price: '520,000원', priceSub: '판매처 참고가',
+      summary: '4세 어린이를 모델로 한 소아 CPR 실습 마네킹으로, 성인용 리틀 애니 QCPR과 함께 연령별 심폐소생술 교육에 쓰는 래어달 제품입니다. 가슴압박을 알맞은 깊이로 누르면 딸깍 소리(클리커)가 나고, 블루투스 QCPR 센서로 앱과 연결해 압박 깊이·속도·이완과 환기를 피드백받을 수 있으며, 강사 1명이 최대 6명의 학습자를 동시에 모니터링할 수 있습니다.',
+      features: [
+        '4세 소아를 재현한 해부 구조 — 머리 기울임, 턱 들기, 코 막기 실습',
+        '압박 깊이를 알려 주는 딸깍 소리(클리커) 모드',
+        '블루투스 QCPR 센서 — 압박 깊이·속도·이완, 환기 속도·횟수 피드백',
+        'QCPR 앱으로 최대 6명 동시 모니터링, SkillGuide 포트 지원',
+        '케이스가 훈련 매트로 겸용'
+      ],
+      guides: [
+        '비급여 품목으로 건강보험 급여 대상이 아닙니다.',
+        '표시 가격은 래어달 취급 교육용품 판매처(스쿨메디)에 공개된 2026-12-26 기준 판매가(520,000원)이며, 엘케어 판매가가 아닙니다.',
+        '래어달 공식몰은 온라인 판매를 하지 않아 공개 판매처 가격을 참고가로 안내합니다. 실제 판매가·재고는 상담 시 안내해 드립니다.',
+        '학교·기관·기업 납품 문의 환영 — 033-255-1209'
+      ],
+      specs: [
+        ['모델명', '128-01050 (Little Junior QCPR · Light)'],
+        ['제조사', '래어달 (Laerdal, 노르웨이)'],
+        ['용도', '소아(4세) 심폐소생술(BLS) 실습용 마네킹'],
+        ['크기', '55 × 25 × 19 cm (마네킹) · 케이스 68 × 38 × 15 cm'],
+        ['무게', '1.9 kg (±0.1 kg)'],
+        ['피드백', 'QCPR 센서(블루투스) · SkillGuide 포트 · 압박 클리커'],
+        ['배터리', 'AA 알카라인 건전지 2개 제공'],
+        ['구성', '마네킹, 얼굴 2, 기도(폐) 2, 마네킹 물티슈, 재킷 1, 케이스(훈련 매트 겸용) 1, 사용설명서, AA 배터리 2개']
+      ],
+      sources: [['Laerdal 공식 — Little Junior QCPR (128-01050)', 'https://www.laerdal.com/kr/item/128-01050/'], ['스쿨메디 — 래어달 리틀쥬니어 QCPR', 'https://www.schoolmedi.kr/goods/goods_view.php?goodsNo=1000003975']],
+      note: '표시 가격은 공개 판매처 참고가(2026-12-26 확인)이며, 엘케어 판매가·재고는 상담 시 안내해 드립니다.'
+    },
+
+    {
+      id: 'train-la-little-baby-qcpr', cat: 'aed', sub: 'cpr-manikin',
+      name: '리틀 베이비 QCPR 영아 심폐소생술 마네킹', model: '133-01050 (Little Baby QCPR)', brand: '래어달 (Laerdal)',
+      img: 'images/laerdal_little_baby_qcpr.jpg',
+      badge: { text: '애니 QCPR', tone: 'navy' },
+      tag: '생후 3개월 영아 모델 · 65×26×14cm · 1.8kg',
+      cardSpecs: ['생후 3개월 영아 모델 · 1.8kg', '배압박(등 두드리기) 실습 지원'],
+      price: '520,000원', priceSub: '판매처 참고가',
+      summary: '생후 3개월 영아를 모델로 한 영아 CPR 실습 마네킹입니다. 머리를 과하게 젖히거나 덜 젖히면 기도가 닫히는 구조라 머리 기울임·턱 들기 자세를 익히기 좋고, QCPR 앱과 함께 쓰면 이물질 기도폐쇄 시 등 두드리기(배압박) 훈련과 울음소리 기능도 지원합니다. 블루투스 QCPR 센서로 압박과 환기를 피드백합니다.',
+      features: [
+        '생후 3개월 영아를 재현한 해부 구조',
+        '머리 기울임·턱 들기 자세가 맞지 않으면 기도가 닫히는 구조',
+        '흉부압박·환기 시 가슴 상승을 눈으로 확인',
+        'QCPR 센서 — 압박(속도·깊이·이완) 및 환기(속도·횟수) 피드백',
+        '이물질 기도폐쇄 배압박 훈련 지원(QCPR 앱 연동 시 울음소리 기능)',
+        '블루투스 QCPR 앱 · SkillGuide 포트 지원'
+      ],
+      guides: [
+        '비급여 품목으로 건강보험 급여 대상이 아닙니다.',
+        '표시 가격은 래어달 취급 교육용품 판매처(스쿨메디)에 공개된 2026-12-26 기준 판매가(520,000원)이며, 엘케어 판매가가 아닙니다.',
+        '래어달 공식몰은 온라인 판매를 하지 않아 공개 판매처 가격을 참고가로 안내합니다. 실제 판매가·재고는 상담 시 안내해 드립니다.',
+        '학교·기관·기업 납품 문의 환영 — 033-255-1209'
+      ],
+      specs: [
+        ['모델명', '133-01050 (Little Baby QCPR · Light)'],
+        ['제조사', '래어달 (Laerdal, 노르웨이 · 중국 OEM)'],
+        ['용도', '영아(생후 3개월) 심폐소생술(BLS) 실습용 마네킹'],
+        ['크기', '65 × 26 × 14 cm (마네킹) · 케이스 68 × 28 × 12 cm'],
+        ['무게', '1.8 kg (±0.2 kg)'],
+        ['피드백', 'QCPR 센서(블루투스) · SkillGuide 포트'],
+        ['배터리', 'AA 알카라인 건전지 2개 제공'],
+        ['구성', '마네킹(기도 내장), 점프슈트 1, 마네킹 물티슈, 소프트 케이스 1, 사용설명서, AA 배터리 2개']
+      ],
+      sources: [['Laerdal 공식 — Little Baby QCPR (133-01050)', 'https://www.laerdal.com/kr/item/133-01050/'], ['스쿨메디 — 래어달 리틀베이비 QCPR', 'https://www.schoolmedi.kr/goods/goods_view.php?goodsNo=1000005039']],
+      note: '표시 가격은 공개 판매처 참고가(2026-12-26 확인)이며, 엘케어 판매가·재고는 상담 시 안내해 드립니다.'
+    },
+
+    {
+      id: 'train-la-resusci-anne-qcpr', cat: 'aed', sub: 'cpr-manikin',
+      name: '리서시 애니 QCPR 전신 심폐소생술 마네킹', model: '171-01260 (Resusci Anne QCPR Full Body · Rechargeable)', brand: '래어달 (Laerdal)',
+      img: 'images/laerdal_resusci_anne_qcpr.jpg',
+      badge: { text: '애니 QCPR', tone: 'navy' },
+      tag: '전신 157×52×25cm · 24kg · 충전식 · 전문 BLS 교육용',
+      cardSpecs: ['전신 157×52×25cm · 24kg', '충전식 배터리 · 흉부 스프링 3종'],
+      price: '상담 문의', priceSub: '',
+      summary: '1960년대부터 전 세계 의료·응급 전문가 교육에 쓰여 온 래어달 리서시 애니의 QCPR 전신 마네킹입니다. 경동맥 맥박 촉지, 머리 기울임·턱 들기, 입대입(구강 대 구강) 및 백밸브마스크 환기, AED 패드 부착까지 실제에 가깝게 실습할 수 있습니다. 가슴압박 강도를 30·45·60kg 세 가지 스프링으로 바꿔 가며 연습할 수 있고, 블루투스 QCPR 앱·SkillGuide·SimPad PLUS(별매)와 연동해 압박 깊이·속도·이완, 환기량, 손 위치를 실시간으로 피드백합니다.',
+      features: [
+        '전문 인명구조·BLS 교육용 성인 전신 마네킹',
+        '경동맥 맥박 촉지, 기도 유지, 입대입·백밸브마스크 환기 실습',
+        '압박 강도별 흉부 스프링 3종 — 45kg 기본 장착 + 30kg·60kg 추가 제공',
+        '충전식 배터리 · 블루투스 QCPR 앱 연동',
+        'SkillGuide · SimPad PLUS(with SkillReporter) · SkillReporter 앱 등 피드백 옵션 지원(별매)',
+        'AED 패드 부착·제세동 교육 호환(별매 액세서리)',
+        '트롤리 케이스·무릎 매트·추가 얼굴 3개·일회용 기도 2개 포함'
+      ],
+      guides: [
+        '비급여 품목으로 건강보험 급여 대상이 아닙니다.',
+        '국내 취급 판매처(스쿨메디·애니메디)에 단품 가격이 공개되어 있지 않아 상담 문의로 표시했습니다.',
+        '참고: 리서시 애니 QCPR 전신 + SimPad PLUS SkillReporter 평가 세트는 공개 판매처(다산메디칼)에 7,031,700원으로 게시되어 있습니다. 단품 가격이 아니므로 구매 구성은 상담 시 맞춰 드립니다.',
+        '견적·납품 문의: 033-255-1209'
+      ],
+      specs: [
+        ['모델명', '171-01260 (Resusci Anne QCPR Full Body · Rechargeable)'],
+        ['제조사', '래어달 (Laerdal, 노르웨이 · 중국 OEM)'],
+        ['용도', '성인 심폐소생술(BLS)·소생팀 교육·평가용 전신 마네킹'],
+        ['크기', '157 × 52 × 25 cm (마네킹) · 트롤리 케이스 97 × 52 × 29 cm'],
+        ['무게', '24 kg (마네킹) · 8.5 kg (트롤리 케이스)'],
+        ['흉부 스프링', '45kg 기본 장착 + 추가 30kg(소프트) · 60kg(하드)'],
+        ['피드백', 'QCPR 센서 · 블루투스(충전식 배터리) · SkillGuide/SimPad PLUS 연동(별매)'],
+        ['구성', '전신 마네킹, 트롤리 케이스, 얼굴 3개, 일회용 기도 2개, 흉부 스프링 2개, 무릎 매트, 물티슈 50, USB 케이블, 사용설명서'],
+        ['참고', '2026년부터 신형 177-05350(Resusci Anne QCPR AED 전신 · 충전식)으로 이어집니다']
+      ],
+      sources: [['Laerdal 공식 — Resusci Anne QCPR 전신 (신형 177-05350 안내)', 'https://www.laerdal.com/kr/item/177-05350/'], ['애니메디 — 래어달 Resusci Anne QCPR 171-01260', 'http://www.anymedi.co.kr/m/product_detail.html?brand_uid=8551'], ['스쿨메디 — Resusci Anne QCPR Full Body', 'https://www.schoolmedi.kr/goods/goods_view.php?goodsNo=1000000240'], ['다산메디칼 — Resusci Anne QCPR + SimPad PLUS 세트', 'https://drmro.com/goods/goods_view.php?goodsNo=31403']],
+      note: '가격은 상담 시 안내해 드립니다. 견적·납품은 전화(033-255-1209)로 문의해 주세요.'
     },
 
     {
